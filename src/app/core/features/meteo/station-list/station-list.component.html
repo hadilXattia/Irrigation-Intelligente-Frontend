@@ -1,0 +1,28 @@
+<h2>Stations météo</h2>
+
+<form (ngSubmit)="createStation()">
+  <input [(ngModel)]="newStation.nom" name="nom" placeholder="Nom" required />
+  <input [(ngModel)]="newStation.latitude" name="latitude" type="number" placeholder="Latitude" />
+  <input [(ngModel)]="newStation.longitude" name="longitude" type="number" placeholder="Longitude" />
+  <input [(ngModel)]="newStation.fournisseur" name="fournisseur" placeholder="Fournisseur" />
+  <button type="submit">Ajouter</button>
+</form>
+
+<hr>
+
+<table border="1" width="100%">
+  <tr>
+    <th>ID</th>
+    <th>Nom</th>
+    <th>Latitude</th>
+    <th>Longitude</th>
+    <th>Fournisseur</th>
+  </tr>
+  <tr *ngFor="let s of stations">
+    <td>{{ s.id }}</td>
+    <td>{{ s.nom }}</td>
+    <td>{{ s.latitude }}</td>
+    <td>{{ s.longitude }}</td>
+    <td>{{ s.fournisseur }}</td>
+  </tr>
+</table>

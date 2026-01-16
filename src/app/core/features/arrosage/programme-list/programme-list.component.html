@@ -1,0 +1,68 @@
+<h2>Programmes d’arrosage</h2>
+
+<form (ngSubmit)="createProgramme()">
+  <input
+    type="number"
+    placeholder="Parcelle ID"
+    [(ngModel)]="newProgramme.parcelleId"
+    name="parcelleId"
+    required
+  />
+
+  <input
+    type="date"
+    [(ngModel)]="newProgramme.datePlanifiee"
+    name="datePlanifiee"
+    required
+  />
+
+  <input
+    type="number"
+    placeholder="Durée (minutes)"
+    [(ngModel)]="newProgramme.duree"
+    name="duree"
+    required
+  />
+
+  <input
+    type="number"
+    placeholder="Volume prévu (L)"
+    [(ngModel)]="newProgramme.volumePrevu"
+    name="volumePrevu"
+    required
+  />
+
+  <input
+    placeholder="Statut"
+    [(ngModel)]="newProgramme.statut"
+    name="statut"
+  />
+
+  <button type="submit">Ajouter</button>
+</form>
+
+<hr>
+
+<table border="1" width="100%">
+  <tr>
+    <th>ID</th>
+    <th>Parcelle</th>
+    <th>Date</th>
+    <th>Durée</th>
+    <th>Volume</th>
+    <th>Statut</th>
+    <th>Action</th>
+  </tr>
+
+  <tr *ngFor="let p of programmes">
+    <td>{{ p.id }}</td>
+    <td>{{ p.parcelleId }}</td>
+    <td>{{ p.datePlanifiee }}</td>
+    <td>{{ p.duree }}</td>
+    <td>{{ p.volumePrevu }}</td>
+    <td>{{ p.statut }}</td>
+    <td>
+      <button (click)="deleteProgramme(p.id)">Supprimer</button>
+    </td>
+  </tr>
+</table>

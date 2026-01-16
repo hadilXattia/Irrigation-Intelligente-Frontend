@@ -1,59 +1,195 @@
-# IrrigationFrontend
+#  Frontend – Application d’Arrosage Intelligent
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.11.
+##  Présentation générale
 
-## Development server
+Ce dossier contient le **frontend de l’application d’arrosage intelligent**, développé avec **Angular**.
 
-To start a local development server, run:
+L’application permet :
+
+* de gérer les **stations météo**
+* de gérer les **programmes d’arrosage**
+* de consulter les **prévisions météo**
+* de visualiser un **dashboard récapitulatif**
+
+Le frontend communique avec le **backend microservices** via un **API Gateway Spring Cloud**, exposé sur le port `8080`.
+
+---
+
+## Architecture technique
+
+* **Framework** : Angular (standalone components)
+* **Langage** : TypeScript
+* **Architecture** : Component / Service / Model
+* **Communication backend** : HTTP (REST API)
+* **Gateway** : Spring Cloud Gateway
+* **Backend** : Microservices (Météo, Arrosage)
+
+---
+
+
+
+##  Description des composants
+
+###  DashboardComponent
+
+* Affiche un résumé global de l’application
+* Montre :
+
+  * la dernière prévision météo
+  * le nombre de programmes d’arrosage
+  * le nombre de journaux d’arrosage
+
+Les données sont chargées via :
+
+* `MeteoService`
+* `ArrosageService`
+
+---
+
+###  ProgrammeListComponent
+
+* Permet :
+
+  * d’afficher la liste des programmes d’arrosage
+  * d’ajouter un nouveau programme
+  * de supprimer un programme
+* Chaque programme est **lié à une station météo** via `stationId`
+
+Champs principaux :
+
+* nom
+* station météo
+* heure de début
+* durée
+* état actif / inactif
+
+---
+
+###  StationListComponent
+
+* Affiche la liste des stations météo disponibles
+* Les stations sont récupérées depuis le **microservice météo**
+
+---
+
+## Services Angular
+
+###  MeteoService
+
+Responsabilités :
+
+* Récupérer les stations météo
+* Récupérer les prévisions météo
+
+Exemple d’endpoint consommé :
+
+```ts
+GET http://localhost:8080/meteo/api/stations
+```
+
+---
+
+### 🚰 ArrosageService
+
+Responsabilités :
+
+* Gérer les programmes d’arrosage
+* Gérer les journaux d’arrosage
+
+Exemples d’endpoints :
+
+```ts
+GET  /arrosage/api/programmes
+POST /arrosage/api/programmes
+DELETE /arrosage/api/programmes/{id}
+```
+
+---
+
+
+---
+
+## ⚙️ Configuration des environnements
+
+Fichier : `src/environments/environment.ts`
+
+```ts
+export const environment = {
+  production: false,
+  apiUrl: 'http://localhost:8080'
+};
+```
+
+📌 Tous les appels HTTP passent par le **API Gateway**.
+
+---
+
+## ▶️ Lancement du projet
+
+### 1️⃣ Installer les dépendances
+
+```bash
+npm install
+```
+
+---
+
+### 2️⃣ Lancer l’application Angular
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+📍 Application disponible sur :
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```
+http://localhost:4200
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+---
+
+## 🔗 Connexion avec le backend Docker
+
+⚠️ Le backend est lancé via **Docker Compose**.
+
+Assurez-vous que :
+
+* Docker est lancé
+* Tous les conteneurs backend sont actifs :
+
+  * eureka-server
+  * api-gateway
+  * meteo-service
+  * arrosage-service
+
+Commande backend :
 
 ```bash
-ng generate --help
+docker-compose up --build
 ```
 
-## Building
+---
 
-To build the project run:
+## Problèmes courants
 
-```bash
-ng build
-```
+### Erreur CORS
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+**Cause** :
 
-## Running unit tests
+* Le backend ne retourne pas les headers CORS
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+**Solution** :
 
-```bash
-ng test
-```
+* En train de résoudre
 
-## Running end-to-end tests
+---
 
-For end-to-end (e2e) testing, run:
 
-```bash
-ng e2e
-```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## Auteur
 
-## Additional Resources
+Projet réalisé dans le cadre d’un **projet académique** sur les **microservices et systèmes distribués**.
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+---
+
+

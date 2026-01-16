@@ -1,0 +1,34 @@
+<h2>Prévisions météo</h2>
+
+<form (ngSubmit)="createPrevision()">
+  <input [(ngModel)]="newPrevision.date" name="date" type="date" required />
+  <input [(ngModel)]="newPrevision.temperatureMax" name="tmax" type="number" placeholder="Temp max" />
+  <input [(ngModel)]="newPrevision.temperatureMin" name="tmin" type="number" placeholder="Temp min" />
+  <input [(ngModel)]="newPrevision.vent" name="vent" type="number" placeholder="Vent" />
+  
+  <label>
+    <input type="checkbox" [(ngModel)]="newPrevision.pluiePrevue" name="pluie" />
+    Pluie prévue
+  </label>
+
+  <button type="submit">Ajouter</button>
+</form>
+
+<hr>
+
+<table border="1" width="100%">
+  <tr>
+    <th>Date</th>
+    <th>Temp Max</th>
+    <th>Temp Min</th>
+    <th>Pluie</th>
+    <th>Vent</th>
+  </tr>
+  <tr *ngFor="let p of previsions">
+    <td>{{ p.date }}</td>
+    <td>{{ p.temperatureMax }}</td>
+    <td>{{ p.temperatureMin }}</td>
+    <td>{{ p.pluiePrevue ? 'Oui' : 'Non' }}</td>
+    <td>{{ p.vent }}</td>
+  </tr>
+</table>

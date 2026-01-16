@@ -1,0 +1,18 @@
+<h2>Journal d'arrosage</h2>
+
+<table border="1">
+  <tr>
+    <th>Date</th>
+    <th>Programme</th>
+    <th>Quantité</th>
+    <th>Statut</th>
+  </tr>
+
+<tr *ngFor="let j of journal">
+  <td>{{ j.programmeId }}</td>
+  <td>{{ j.dateExecution }}</td>
+  <td>{{ j.volumeReel }}</td>
+  <td>{{ j.remarque }}</td>
+</tr>
+
+</table>

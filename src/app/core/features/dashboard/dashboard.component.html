@@ -1,0 +1,10 @@
+<h2>Dashboard</h2>
+
+<div *ngIf="latestPrevision">
+  <p>Temp Max: {{ latestPrevision.temperatureMax }}</p>
+  <p>Temp Min: {{ latestPrevision.temperatureMin }}</p>
+  <p>Pluie: {{ latestPrevision.pluiePrevue ? 'Oui' : 'Non' }}</p>
+</div>
+
+<p>Programmes: {{ programmesCount }}</p>
+<p>Journaux: {{ journalCount }}</p>
